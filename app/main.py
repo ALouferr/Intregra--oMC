@@ -2,14 +2,20 @@ from fastapi import Depends
 from fastapi import FastAPI
 from fastapi import HTTPException
 
+import models
+
 from sqlalchemy.orm import Session
 
-from app.database import Base, engine, get_db
+import database
 
 from schemas import Pedido
 from schemas import PedidoCreate
 
 import crud
+
+teste = database.engine
+testeB = database.Base
+testeG = database.get_db
 
 app = FastAPI(
     title="Testes pedidos",
@@ -23,19 +29,19 @@ def home():
 @app.post("/pedidos", response_model=Pedido)
 def criar(
     pedido: PedidoCreate,
-    db: Session =Depends(get_db)
+    db: Session =Depends(database.get_db)
 ):
     return crud.criar_pedido(db, pedido)
 
 
 @app.get("/pedidos", response_model=list[Pedido])
-def listar(db: Session = Depends(get_db)):
+def listar(db: Session = Depends(testeG)):
     return crud.listar_pedido(db)
 
 @app.get("/pedidos/{pedidos_id}", response_model=Pedido)
 def buscar(
     pedido_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(testeG)
 ):
     
     pedido = crud.buscar_pedido(db, pedido_id)
@@ -47,7 +53,7 @@ def buscar(
 @app.delete("/pedidos/{pedidos_id}")
 def deletar(
     pedido_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(testeG)
 
 ):
     pedido = crud.deletar_pedido(db, pedido_id)
