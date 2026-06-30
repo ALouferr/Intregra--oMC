@@ -13,6 +13,7 @@ from schemas import PedidoCreate
 
 import crud
 
+
 teste = database.engine
 testeB = database.Base
 testeG = database.get_db
